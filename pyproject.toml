@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuralorbit-brain"
+version = "0.1.0"
+description = "Self-hosted, tenant-isolated AI Brain foundation for NeuralOrbit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - NeuralOrbit project" }
+dependencies = [
+  "fastapi>=0.110,<1.0",
+  "pydantic>=2.6,<3.0",
+  "pydantic-settings>=2.2,<3.0",
+  "httpx>=0.27,<1.0",
+]
+
+[project.optional-dependencies]
+postgres = ["asyncpg>=0.29,<1.0"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
